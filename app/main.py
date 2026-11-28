@@ -27,7 +27,12 @@ class Calculator:
         return a / b
 
     def log(self, a: numeric, base: numeric) -> numeric:
-        if not (isinstance(a, numeric) and isinstance(base, numeric)):
+        # bool является подклассом int, но не должен приниматься как число
+        if (
+            isinstance(a, bool)
+            or isinstance(base, bool)
+            or not (isinstance(a, numeric) and isinstance(base, numeric))
+        ):
             raise TypeError
 
         if a > 0 and a != 1 and base > 0 and base != 1:
