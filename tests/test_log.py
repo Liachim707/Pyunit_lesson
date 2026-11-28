@@ -28,6 +28,8 @@ class TestLog(unittest.TestCase):
         ("none_first_argument", None, 2),
         ("none_base", 8, None),
         ("list_argument", [], 2),
+        ("boolean_first_argument", True, 2),
+        ("boolean_base", 8, False),
     ])
     def test_log_invalid_types(self, name, a, base):
         with self.assertRaises(TypeError):
@@ -39,6 +41,8 @@ class TestLog(unittest.TestCase):
         ("one_argument", 1, 2),
         ("zero_base", 8, 0),
         ("negative_base", 8, -2),
+        ("nan_argument", float("nan"), 2),
+        ("nan_base", 8, float("nan")),
     ])
     def test_log_outside_domain(self, name, a, base):
         with self.assertRaises(InvalidInputException):
